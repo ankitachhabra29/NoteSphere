@@ -1,49 +1,97 @@
-import { PenSquareIcon, Trash2Icon } from 'lucide-react'
-import React from 'react'
-import { Link } from 'react-router'
-import {formatDate} from '../lib/utils.js'
+import { Link } from "react-router";
+import { ArchiveRestore, ArrowUpRight, Bell, Pin, RotateCcw, Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
 import api from "../lib/axios";
-import toast from 'react-hot-toast'
+import { formatDate } from "../lib/utils";
 
-const NoteCard = ({note, setNotes}) => {
+export default function NoteCard({ note, setNotes }) {
+  const Card = note.deletedAt ? "div" : Link;
+  const cardProps = note.deletedAt ? { className: "note-card deleted-card" } : { to: `/note/${note._id}`, className: `note-card ${note.pinned ? "pinned" : ""}` };
+  const handleDelete = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!window.confirm("Move this note to Recently Deleted?")) return;
 
-     const handleDelete = async(e , id) => {
-        e.preventDefault(); // it will prevent the navigate 
+    try {
+      await api.delete(`/notes/${note._id}`);
+      setNotes((current) => current.filter((item) => item._id !== note._id));
+      toast.success("Note moved to Recently Deleted");
+    } catch {
+      toast.error("Could not delete note");
+    }
+  };
 
-        if(!window.confirm("Are You sure you want to delete this note ?")) return true;
+  const restoreNote = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    try {
+      await api.post(`/notes/${note._id}/restore`);
+      setNotes((current) => current.filter((item) => item._id !== note._id));
+      toast.success("Note restored");
+    } catch {
+      toast.error("Could not restore note");
+    }
+  };
 
-        try {
-            await api.delete(`/notes/${id}`);
-            setNotes((prev) => prev.filter(note => note._id !== id))
-            toast.success("Note deleted successfully");
-        } catch (error) {
-            toast.error("failed to deleted note ");
-            
-        }
-     };
+  const permanentlyDelete = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!window.confirm("Permanently delete this note? This cannot be undone.")) return;
+    try {
+      await api.delete(`/notes/${note._id}/permanent`);
+      setNotes((current) => current.filter((item) => item._id !== note._id));
+      toast.success("Note permanently deleted");
+    } catch {
+      toast.error("Could not permanently delete note");
+    }
+  };
+
+  const updateState = async (event, updates) => {
+    event.preventDefault();
+    event.stopPropagation();
+    try {
+      const { data } = await api.put(`/notes/${note._id}`, updates);
+      setNotes((current) => current.map((item) => item._id === note._id ? data.details : item));
+      toast.success(updates.pinned !== undefined ? (data.details.pinned ? "Note pinned" : "Note unpinned") : (data.details.archived ? "Note archived" : "Note restored"));
+    } catch {
+      toast.error("Could not update note");
+    }
+  };
 
   return (
-    <Link to = {`/note/${note._id}`}
-     className='card bg-base-100 hover:shadow-lg transition-all duration-200 border-t-4 border-solid border-[#00FF9D]'
-    >
-        <div className='card-body'>
-            <h3 className='card-title text-base-content '>{note.title}</h3>
-            <p className='text-base-content/70 line-clamp-3'> {note.content}</p>    
-            <div className='card-actions justify-between items-center mt-4'>
-                <span className='text-sm  text-base-content/60'>{formatDate(new Date(note.createdAt))}</span>
-                
-                <div className=' flex items-center gap-1 '>
-                    <PenSquareIcon className='size-4' />
-                    <button className=' btn btn-ghost btn-xs  text-error' onClick={(e) => handleDelete(e, note._id)}>
-                        <Trash2Icon className='size-4'/>
-                    </button>
-                </div>
-
-            </div>
-
+    <Card {...cardProps}>
+      {note.pinned && <span className="pin-marker" title="Pinned"><Pin size={13} fill="currentColor" /> Pinned</span>}
+      <h2>{note.title}</h2>
+      <p>{note.content}</p>
+      {note.tags?.length > 0 && (
+        <div className="note-tags">
+          {note.tags.slice(0, 3).map((tag) => <span key={tag}>#{tag}</span>)}
         </div>
-     </Link>
-  )
+      )}
+      {note.reminderAt && !note.deletedAt && (
+        <div className="reminder-badge"><Bell size={12} /> {new Date(note.reminderAt) > new Date() ? "Reminder " : "Due "} {new Date(note.reminderAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</div>
+      )}
+      {note.deletedAt && (
+        <div className="deleted-date">Deleted {new Date(note.deletedAt).toLocaleDateString([], { dateStyle: "medium" })}</div>
+      )}
+      <div className="note-card-footer">
+        <span className="note-date">Edited {formatDate(new Date(note.lastEditedAt || note.updatedAt || note.createdAt))}</span>
+        <div className="note-card-actions">
+          {note.deletedAt ? (
+            <>
+              <button className="card-action" type="button" onClick={restoreNote} aria-label={`Restore ${note.title}`}><RotateCcw size={16} /></button>
+              <button className="card-action danger" type="button" onClick={permanentlyDelete} aria-label={`Permanently delete ${note.title}`}><Trash2 size={16} /></button>
+            </>
+          ) : (
+            <>
+              <button className={`card-action ${note.pinned ? "active" : ""}`} type="button" onClick={(event) => updateState(event, { pinned: !note.pinned })} aria-label={`${note.pinned ? "Unpin" : "Pin"} ${note.title}`}><Pin size={16} /></button>
+              <button className="card-action" type="button" onClick={(event) => updateState(event, { archived: !note.archived })} aria-label={`${note.archived ? "Restore" : "Archive"} ${note.title}`}><ArchiveRestore size={16} /></button>
+              <button className="card-action danger" type="button" onClick={handleDelete} aria-label={`Move ${note.title} to Recently Deleted`}><Trash2 size={16} /></button>
+              <span className="card-action" aria-hidden="true"><ArrowUpRight size={16} /></span>
+            </>
+          )}
+        </div>
+      </div>
+    </Card>
+  );
 }
-
-export default NoteCard

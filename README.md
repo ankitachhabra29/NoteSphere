@@ -91,47 +91,51 @@ project/
 - ⚙️ Ready for **Render deployment**
 
 
-## Installation
+## Local Setup on Windows
 
-#### 1. Clone Repository
-```bash
-git clone https://github.com/vishalpatel7777/Note-Taking.git
-cd Note-Taking
+Install Node.js LTS from https://nodejs.org/ if it is not already installed. From the repository root in the VS Code terminal, install the exact versions recorded in the three lockfiles:
+
+```powershell
+npm run setup
 ```
-#### 2. Install All Dependencies
-👉 In your project root:
 
-```bash
+### MongoDB Atlas
+
+1. Create a free cluster at https://www.mongodb.com/atlas and wait for it to finish provisioning.
+2. In **Database Access**, create a database user and save its password privately.
+3. In **Network Access**, add your current public IP address. Avoid `0.0.0.0/0` except as a temporary troubleshooting measure.
+4. Select **Connect** > **Drivers**, copy the connection string, replace the password placeholder, and include a database name such as `notes_app` in the URI. URL-encode special characters in the password.
+5. Put that URI in `backend/.env` as the value of `MONGO_URI`.
+
+### Upstash Redis
+
+The backend uses Upstash Redis for rate limiting when its credentials are configured. Create a database at https://console.upstash.com/, then copy its **REST URL** and **REST Token** into `backend/.env` as `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. In local development, if either value is missing, an in-memory limiter is used instead. Do not commit or share `backend/.env`.
+
+`backend/.env.example` lists the variable names. `MONGO_URI` is required to connect to Atlas; Upstash credentials are optional for local development but required in production. `backend/.env` is ignored by Git and contains blank values until you fill in your own credentials.
+
+### Password Reset Email
+
+Password recovery uses SMTP. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `SMTP_FROM` in `backend/.env`. Use `SMTP_SECURE=true` for implicit TLS (usually port 465); for STARTTLS (usually port 587), use `SMTP_SECURE=false`. Set `APP_URL` to the frontend origin (`http://localhost:5173` locally and your HTTPS app origin in production). Never commit or share these credentials. Reset links expire after 15 minutes and can only be used once.
+
+### Google Sign-In
+
+Create an OAuth 2.0 **Web application** client in Google Cloud Console and add your local and production frontend origins as authorized JavaScript origins. Put the same client ID in `frontend/.env` as `VITE_GOOGLE_CLIENT_ID` and in `backend/.env` as `GOOGLE_CLIENT_ID`. The client ID is not a client secret; do not put a client secret in the frontend. Restart both development servers after changing environment variables. Google sign-in creates an account on first use and links an existing account only when Google verifies the matching email address.
+
+### Run and Build
+
+After filling in `backend/.env`, run both development servers from the repository root:
+
+```powershell
 npm run dev
-
-```
-#### 3. Other Dependencies
-
-```bash
-npm install mongoose@7.0.3 dotenv
-npm i react-router-dom react-hot-toast axios lucide-react
-npm i -D tailwindcss postcss autoprefixer daisyui@4.12.24
-
 ```
 
-    
-## Environment Variables
+Open the Vite URL shown in the terminal (normally http://localhost:5173). The API listens on http://localhost:5000, and Vite proxies `/api` requests to it. To build the frontend, run `npm run build` from the root.
 
-To run this project, you will need to add the following environment variables to your .env file
-```
-PORT=
-MONGO_URI= your_mongodb_connection_string
-UPSTASH_REDIS_REST_URL= https://your-upstash-url
-UPSTASH_REDIS_REST_TOKEN= your-upstash-token
-```
-## 🔐 Rate Limiting Middleware
-A Redis-based rate limiter using Upstash prevents excessive API hits:
-```
-const ratelimit = new Ratelimit({
-  redis: Redis.fromEnv(),
-  limiter: Ratelimit.slidingWindow(100, "60 s"),
-});
-```
+The backend uses MongoDB Atlas for persistent storage and Upstash for rate limiting. Keep those services' credentials private and never commit `.env` files.
+
+## Rate Limiting
+
+API requests are limited to 100 requests per 60 seconds. Local development uses Upstash Redis when configured, or an in-memory limiter otherwise. Production requires both Upstash variables; rate limiting is never disabled.
 ## Authors
 
 Made with 💙 by **Vishal patel**

@@ -2,7 +2,12 @@ import mongoose from "mongoose";
 
 export const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.URI);
+        const mongoUri = process.env.MONGO_URI || process.env.URI;
+        if (!mongoUri) {
+            throw new Error("MONGO_URI is required. Add your MongoDB Atlas connection string to backend/.env.");
+        }
+
+        await mongoose.connect(mongoUri);
         console.log("MongoDB connected !!");
 
     } catch (error) {

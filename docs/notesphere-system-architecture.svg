@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill:#0f172a; }
+      .subtitle { font: 400 15px Arial, sans-serif; fill:#64748b; }
+      .box-title { font: 700 18px Arial, sans-serif; fill:#0f172a; }
+      .box-text { font: 400 14px Arial, sans-serif; fill:#334155; }
+      .small { font: 400 12px Arial, sans-serif; fill:#475569; }
+      .line { stroke:#64748b; stroke-width:2; fill:none; marker-end:url(#arrow); }
+      .dashed { stroke:#94a3b8; stroke-width:2; stroke-dasharray:7 6; fill:none; marker-end:url(#arrow); }
+      .label { font: 700 12px Arial, sans-serif; fill:#475569; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1050" fill="url(#bg)"/>
+  <text x="70" y="62" class="title">NoteSphere - Full System Architecture</text>
+  <text x="70" y="88" class="subtitle">Browser SPA + Express API + MongoDB persistence + external identity, email, rate-limit, and AI integrations</text>
+
+  <!-- User and browser -->
+  <rect x="70" y="125" width="210" height="110" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="112" cy="165" r="24" fill="#e2e8f0"/>
+  <text x="112" y="172" text-anchor="middle" style="font:700 20px Arial;fill:#334155">U</text>
+  <text x="150" y="158" class="box-title">End User</text>
+  <text x="150" y="183" class="box-text">Desktop / Mobile Browser</text>
+  <text x="150" y="205" class="small">HTTP / HTTPS</text>
+
+  <!-- Frontend -->
+  <rect x="350" y="125" width="430" height="315" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2" filter="url(#shadow)"/>
+  <text x="375" y="155" class="box-title">Frontend - React 19 / Vite</text>
+  <text x="375" y="178" class="small">Tailwind CSS 3 / DaisyUI / React Router 7</text>
+
+  <rect x="375" y="200" width="180" height="74" rx="12" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="465" y="226" text-anchor="middle" class="box-title">Pages</text>
+  <text x="465" y="250" text-anchor="middle" class="small">Auth, Notes, Memories</text>
+  <text x="465" y="268" text-anchor="middle" class="small">Activity, Ask, Reset</text>
+
+  <rect x="575" y="200" width="180" height="74" rx="12" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="665" y="226" text-anchor="middle" class="box-title">State / Routing</text>
+  <text x="665" y="250" text-anchor="middle" class="small">AuthContext</text>
+  <text x="665" y="268" text-anchor="middle" class="small">ProtectedRoute</text>
+
+  <rect x="375" y="295" width="180" height="74" rx="12" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="465" y="321" text-anchor="middle" class="box-title">API Client</text>
+  <text x="465" y="345" text-anchor="middle" class="small">Axios base: /api</text>
+  <text x="465" y="363" text-anchor="middle" class="small">Bearer JWT interceptor</text>
+
+  <rect x="575" y="295" width="180" height="74" rx="12" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="665" y="321" text-anchor="middle" class="box-title">Local Storage</text>
+  <text x="665" y="345" text-anchor="middle" class="small">notesphere-token</text>
+  <text x="665" y="363" text-anchor="middle" class="small">Theme / Accent state</text>
+
+  <rect x="375" y="388" width="380" height="34" rx="8" fill="#dbeafe"/>
+  <text x="565" y="410" text-anchor="middle" class="small">React UI Components - Navbar - Cards - Quick Actions - Toasts</text>
+
+  <!-- Backend -->
+  <rect x="350" y="495" width="520" height="410" rx="18" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" filter="url(#shadow)"/>
+  <text x="375" y="525" class="box-title">Backend - Node.js / Express</text>
+  <text x="375" y="548" class="small">JSON API, CORS, static SPA, 1 MB body limit</text>
+
+  <rect x="375" y="570" width="150" height="82" rx="12" fill="#ffffff" stroke="#86efac"/>
+  <text x="450" y="596" text-anchor="middle" class="box-title">Middleware</text>
+  <text x="450" y="620" text-anchor="middle" class="small">Rate limiter</text>
+  <text x="450" y="638" text-anchor="middle" class="small">JWT requireAuth</text>
+
+  <rect x="545" y="570" width="300" height="82" rx="12" fill="#ffffff" stroke="#86efac"/>
+  <text x="695" y="596" text-anchor="middle" class="box-title">REST Route Groups</text>
+  <text x="695" y="620" text-anchor="middle" class="small">/api/auth  /api/notes  /api/memories</text>
+  <text x="695" y="638" text-anchor="middle" class="small">/api/activity  /api/ai  /uploads</text>
+
+  <rect x="375" y="675" width="470" height="74" rx="12" fill="#ffffff" stroke="#86efac"/>
+  <text x="610" y="701" text-anchor="middle" class="box-title">Controller / Business Logic</text>
+  <text x="610" y="725" text-anchor="middle" class="small">CRUD  User &amp; preferences  Password reset  AI assist / RAG search</text>
+  <text x="610" y="742" text-anchor="middle" class="small">Memory uploads  Study timer  Activity aggregation</text>
+
+  <rect x="375" y="770" width="470" height="110" rx="12" fill="#ffffff" stroke="#86efac"/>
+  <text x="610" y="796" text-anchor="middle" class="box-title">Mongoose Models</text>
+  <text x="610" y="820" text-anchor="middle" class="small">User  Note  Memory  StudySession</text>
+  <text x="610" y="846" text-anchor="middle" class="small">Relationships: Note.user -> User._id</text>
+  <text x="610" y="864" text-anchor="middle" class="small">Memory.user -> User._id  StudySession.user -> User._id</text>
+
+  <!-- External services -->
+  <rect x="960" y="125" width="570" height="315" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="2" filter="url(#shadow)"/>
+  <text x="985" y="155" class="box-title">External Services &amp; Integrations</text>
+
+  <rect x="985" y="190" width="155" height="86" rx="12" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1062" y="216" text-anchor="middle" class="box-title">Google OAuth</text>
+  <text x="1062" y="240" text-anchor="middle" class="small">Verify ID token</text>
+  <text x="1062" y="258" text-anchor="middle" class="small">Verified email</text>
+
+  <rect x="1160" y="190" width="155" height="86" rx="12" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1237" y="216" text-anchor="middle" class="box-title">SMTP Server</text>
+  <text x="1237" y="240" text-anchor="middle" class="small">Password reset</text>
+  <text x="1237" y="258" text-anchor="middle" class="small">Nodemailer</text>
+
+  <rect x="1335" y="190" width="170" height="86" rx="12" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1420" y="216" text-anchor="middle" class="box-title">Groq AI API</text>
+  <text x="1420" y="240" text-anchor="middle" class="small">openai/gpt-oss-120b</text>
+  <text x="1420" y="258" text-anchor="middle" class="small">Assist + Ask</text>
+
+  <rect x="985" y="300" width="155" height="86" rx="12" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1062" y="326" text-anchor="middle" class="box-title">MongoDB Atlas</text>
+  <text x="1062" y="350" text-anchor="middle" class="small">Persistent database</text>
+  <text x="1062" y="368" text-anchor="middle" class="small">Mongoose ODM</text>
+
+  <rect x="1160" y="300" width="155" height="86" rx="12" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1237" y="326" text-anchor="middle" class="box-title">Upstash Redis</text>
+  <text x="1237" y="350" text-anchor="middle" class="small">Sliding limit</text>
+  <text x="1237" y="368" text-anchor="middle" class="small">100 / 60 sec</text>
+
+  <rect x="1335" y="300" width="170" height="86" rx="12" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1420" y="326" text-anchor="middle" class="box-title">Local Uploads</text>
+  <text x="1420" y="350" text-anchor="middle" class="small">backend/uploads</text>
+  <text x="1420" y="368" text-anchor="middle" class="small">JPG / PNG / WebP</text>
+
+  <!-- Security / config -->
+  <rect x="960" y="495" width="570" height="410" rx="18" fill="#faf5ff" stroke="#c084fc" stroke-width="2" filter="url(#shadow)"/>
+  <text x="985" y="525" class="box-title">Security, Configuration &amp; Deployment</text>
+
+  <rect x="985" y="570" width="245" height="100" rx="12" fill="#ffffff" stroke="#d8b4fe"/>
+  <text x="1107" y="596" text-anchor="middle" class="box-title">Authentication</text>
+  <text x="1107" y="620" text-anchor="middle" class="small">bcrypt password hashing</text>
+  <text x="1107" y="638" text-anchor="middle" class="small">JWT 7-day bearer token</text>
+  <text x="1107" y="656" text-anchor="middle" class="small">Google token verification</text>
+
+  <rect x="1260" y="570" width="245" height="100" rx="12" fill="#ffffff" stroke="#d8b4fe"/>
+  <text x="1382" y="596" text-anchor="middle" class="box-title">Environment Secrets</text>
+  <text x="1382" y="620" text-anchor="middle" class="small">JWT_SECRET  MONGO_URI</text>
+  <text x="1382" y="638" text-anchor="middle" class="small">GROQ / GOOGLE / SMTP</text>
+  <text x="1382" y="656" text-anchor="middle" class="small">Upstash credentials</text>
+
+  <rect x="985" y="695" width="245" height="100" rx="12" fill="#ffffff" stroke="#d8b4fe"/>
+  <text x="1107" y="721" text-anchor="middle" class="box-title">Production Hosting</text>
+  <text x="1107" y="745" text-anchor="middle" class="small">Express serves dist/</text>
+  <text x="1107" y="763" text-anchor="middle" class="small">SPA fallback / HTTPS</text>
+  <text x="1107" y="781" text-anchor="middle" class="small">Single-origin deployment</text>
+
+  <rect x="1260" y="695" width="245" height="100" rx="12" fill="#ffffff" stroke="#d8b4fe"/>
+  <text x="1382" y="721" text-anchor="middle" class="box-title">Development Hosting</text>
+  <text x="1382" y="745" text-anchor="middle" class="small">Vite: localhost:5173</text>
+  <text x="1382" y="763" text-anchor="middle" class="small">Express: localhost:5000</text>
+  <text x="1382" y="781" text-anchor="middle" class="small">CORS + /api proxy</text>
+
+  <rect x="985" y="820" width="520" height="60" rx="12" fill="#ffffff" stroke="#d8b4fe"/>
+  <text x="1245" y="846" text-anchor="middle" class="box-title">Data Isolation</text>
+  <text x="1245" y="868" text-anchor="middle" class="small">All workspace queries are scoped by authenticated req.user._id</text>
+
+  <!-- Connections -->
+  <path d="M280 180 L350 180" class="line"/>
+  <text x="300" y="168" class="label">Uses</text>
+
+  <path d="M565 440 L565 495" class="line"/>
+  <text x="575" y="470" class="label">REST / JSON</text>
+
+  <path d="M870 700 L960 700" class="line"/>
+  <text x="883" y="688" class="label">Secrets</text>
+
+  <path d="M870 825 L985 350" class="dashed"/>
+  <text x="888" y="725" class="label">Mongoose</text>
+
+  <path d="M845 610 L985 233" class="dashed"/>
+  <text x="870" y="430" class="label">Google verify</text>
+
+  <path d="M845 625 L1160 233" class="dashed"/>
+  <text x="900" y="470" class="label">Send mail</text>
+
+  <path d="M845 640 L1335 233" class="dashed"/>
+  <text x="958" y="390" class="label">AI completion</text>
+
+  <path d="M845 612 L1160 343" class="dashed"/>
+  <text x="928" y="555" class="label">Limit</text>
+
+  <path d="M845 790 L1335 350" class="dashed"/>
+  <text x="1035" y="592" class="label">Static files</text>
+
+  <!-- Footer legend -->
+  <rect x="70" y="955" width="1460" height="65" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="95" y="982" class="box-title">Request flow</text>
+  <text x="95" y="1005" class="small">Browser -> AuthContext / Axios -> Express middleware -> Protected route / Controller -> Mongoose -> MongoDB</text>
+  <text x="1000" y="982" class="box-title">AI flow</text>
+  <text x="1000" y="1005" class="small">Rank saved notes/memories -> Build private context -> Groq -> Cite source excerpts</text>
+</svg>

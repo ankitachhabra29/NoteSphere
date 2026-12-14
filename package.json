@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "setup": "npm ci && npm ci --prefix backend && npm ci --prefix frontend",
+    "dev": "concurrently -k -n backend,frontend -c cyan,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix frontend",
     "start": "npm run start --prefix backend"
   },
   "repository": {
@@ -17,5 +19,8 @@
     "url": "https://github.com/vishalpatel7777/Note-Taking/issues"
   },
   "homepage": "https://github.com/vishalpatel7777/Note-Taking#readme",
-  "description": ""
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
 }

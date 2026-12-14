@@ -1,19 +1,34 @@
-import { Route, Routes } from "react-router";
-
+import { Navigate, Route, Routes } from "react-router";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AuthPage from "./pages/AuthPage";
 import HomePage from "./pages/HomePage";
 import CreatePage from "./pages/CreatePage";
 import NoteDetailPage from "./pages/NoteDetailPage";
+import MemoryBoard from "./pages/MemoryBoard";
+import ActivityPage from "./pages/ActivityPage";
+import AskNotesPage from "./pages/AskNotesPage";
+import PasswordResetPage from "./pages/PasswordResetPage";
+import QuickActions from "./components/QuickActions";
 
-const App = () => {
+const protectedPage = (page) => <ProtectedRoute>{page}</ProtectedRoute>;
+
+export default function App() {
   return (
-    <div className="relative h-full w-full"  >
-      <div className="absolute inset-0 -z-10 h-full w-full items-center px-5 py-24 [background:radial-gradient(125%_125%_at_50%_10%,#000_60%,#00FF9D40_100%)]" />
+    <>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/create" element={<CreatePage />} />
-        <Route path="/note/:id" element={<NoteDetailPage />} />
+        <Route path="/login" element={<AuthPage mode="login" />} />
+        <Route path="/signup" element={<AuthPage mode="signup" />} />
+        <Route path="/forgot-password" element={<PasswordResetPage />} />
+        <Route path="/reset-password/:token" element={<PasswordResetPage />} />
+        <Route path="/" element={protectedPage(<HomePage />)} />
+        <Route path="/create" element={protectedPage(<CreatePage />)} />
+        <Route path="/note/:id" element={protectedPage(<NoteDetailPage />)} />
+        <Route path="/memories" element={protectedPage(<MemoryBoard />)} />
+        <Route path="/activity" element={protectedPage(<ActivityPage />)} />
+        <Route path="/ask" element={protectedPage(<AskNotesPage />)} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </div>
+      <QuickActions />
+    </>
   );
-};
-export default App;
+}

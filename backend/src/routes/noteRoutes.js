@@ -1,13 +1,17 @@
 import express, { Router } from "express";
-import { getAllNotes, createNote, deleteNote, updateNote ,getNoteById } from "../controllers/notesController.js";
+import { getAllNotes, createNote, deleteNote, updateNote, getNoteById, getTrash, restoreNote, permanentlyDeleteNote } from "../controllers/notesController.js";
+import { requireAuth } from "../middleware/auth.js";
 
 const router = express.Router();
 
-router.get('/', getAllNotes);
-router.get('/:id', getNoteById);
-router.post("/"  ,createNote );
-router.put("/:id"  ,updateNote);
-router.delete("/:id"  , deleteNote);
+router.get('/trash', requireAuth, getTrash);
+router.get('/', requireAuth, getAllNotes);
+router.get('/:id', requireAuth, getNoteById);
+router.post("/", requireAuth, createNote);
+router.put("/:id", requireAuth, updateNote);
+router.delete("/:id", requireAuth, deleteNote);
+router.post("/:id/restore", requireAuth, restoreNote);
+router.delete("/:id/permanent", requireAuth, permanentlyDeleteNote);
 
 // app.get('/api/notes' , (req,res)=> {
 //     // send the notes
